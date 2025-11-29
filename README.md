@@ -20,6 +20,4 @@ Este proyecto implementa un sistema distribuido compuesto por dos microservicios
 
 Todo está orquestado con Docker Compose.
 
----
 
-# 📦 Arquitectura
