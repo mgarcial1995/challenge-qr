@@ -1,0 +1,26 @@
+version: "3.9"
+
+services:
+  stats-service:
+    build:
+      context: ./node-challenge-service
+    container_name: stats-service
+    environment:
+      - PORT=3000
+      - JWT_SECRET=supersecret123
+    ports:
+      - "3000:3000"
+
+  qr-service:
+    build:
+      context: ./go-qr-service
+    container_name: qr-service
+    environment:
+      - PORT=8080
+      - JWT_SECRET=supersecret123
+      - STATS_SERVICE_URL=http://stats-service:3000/api/v1/stats
+
+    depends_on:
+      - stats-service
+    ports:
+      - "8080:8080"

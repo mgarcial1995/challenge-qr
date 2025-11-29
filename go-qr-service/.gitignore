@@ -1,0 +1,22 @@
+# Global ignores
+.DS_Store
+Thumbs.db
+*.log
+*.env
+.env*
+*.pid
+
+# Go
+**/vendor/
+**/*.exe
+**/*.out
+
+# Docker
+*.bak
+*.tmp
+docker-compose.override.yml
+
+# IDEs
+.vscode/
+.idea/
+*.swp
